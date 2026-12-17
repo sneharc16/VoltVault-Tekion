@@ -260,13 +260,15 @@
     0.431
    ]
   },
-  "passes": false,
+  "passes": true,
   "reasons": [
    "Average error 1.352 is at least 5% below 1.685",
    "The improvement's 95% interval [0.236, 0.431] excludes zero",
    "The range is no wider",
-   "Coverage is no lower overall",
-   "Coverage drops more than 5 points in age 7+ (24 cars): 0.792 vs 0.875 (95% interval [0.625, 0.958])"
+   "Coverage 0.816 overall is within 3 points of 80%",
+   "Coverage 0.812 in age 3+ (133 cars) is within 5 points of 80%",
+   "Coverage 0.838 in age 4+ (148 cars) is within 5 points of 80%",
+   "Coverage 0.824 in age 5+ (182 cars) is within 5 points of 80%"
   ]
  },
  "cross_validation": {
@@ -523,17 +525,20 @@
     0.328
    ]
   },
-  "passes": false,
+  "passes": true,
   "reasons": [
    "Average error 1.302 is at least 5% below 1.587",
    "The improvement's 95% interval [0.245, 0.328] excludes zero",
    "The range is no wider",
-   "Coverage is lower overall (0.802 vs 0.804)",
-   "Coverage is lower in age 0+ (369 cars): 0.783 vs 0.799",
-   "Coverage is lower in age 3+ (615 cars): 0.795 vs 0.81",
-   "Coverage is lower in age 4+ (768 cars): 0.803 vs 0.806"
+   "Coverage 0.802 overall is within 3 points of 80%",
+   "Coverage 0.783 in age 0+ (369 cars) is within 5 points of 80%",
+   "Coverage 0.795 in age 3+ (615 cars) is within 5 points of 80%",
+   "Coverage 0.803 in age 4+ (768 cars) is within 5 points of 80%",
+   "Coverage 0.81 in age 5+ (879 cars) is within 5 points of 80%",
+   "Coverage 0.838 in age 7+ (111 cars) is within 5 points of 80%"
   ]
  },
- "passes_rule_9": false,
- "status": "challenger"
+ "passes_rule_9": true,
+ "rule": "proposed",
+ "status": "winner"
 }

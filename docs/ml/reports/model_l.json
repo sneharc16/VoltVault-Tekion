@@ -849,20 +849,18 @@
   "incumbent": "bayes_line",
   "passes": false,
   "reasons": [
-   "Average error 5.428 is not at least 5% below 4.375",
-   "The improvement's 95% interval [-3.387, 0.659] does not exclude zero",
-   "The range is wider (17.285 vs 5.855)",
-   "Coverage is no lower overall"
+   "Tested on 9 cars, fewer than 30",
+   "Interval score 30.399 is not below 27.057",
+   "Coverage 0.778 overall is within 3 points of 80%"
   ]
  },
  "selection_v2": {
   "incumbent": "bayes_line",
   "passes": false,
   "reasons": [
-   "Average error 3.264 is at least 5% below 4.375",
-   "The improvement's 95% interval [-0.15, 2.456] does not exclude zero",
-   "The range is wider (12.871 vs 5.855)",
-   "Coverage is no lower overall"
+   "Tested on 9 cars, fewer than 30",
+   "Interval score 17.318 is below 27.057",
+   "Coverage 0.778 overall is within 3 points of 80%"
   ],
   "beats_baselines": {
    "bayes_line": true,
@@ -878,10 +876,9 @@
   "incumbent": "model_l",
   "passes": false,
   "reasons": [
-   "Average error 5.86 is not at least 5% below 5.428",
-   "The improvement's 95% interval [-1.56, 0.886] does not exclude zero",
-   "The range is no wider",
-   "Coverage is no lower overall"
+   "Tested on 9 cars, fewer than 30",
+   "Interval score 28.719 is below 30.399",
+   "Coverage 0.778 overall is within 3 points of 80%"
   ],
   "params": {
    "objective": "regression",

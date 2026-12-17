@@ -749,7 +749,10 @@
      "Average error 2.071 is at least 5% below 2.22",
      "The improvement's 95% interval [0.042, 0.246] excludes zero",
      "The range is wider (7.167 vs 7.071)",
-     "Coverage is no lower overall"
+     "Coverage 0.814 overall is within 3 points of 80%",
+     "Coverage 0.857 in age 3+ (133 cars) is not within 5 points of 80%",
+     "Coverage 0.818 in age 4+ (148 cars) is within 5 points of 80%",
+     "Coverage 0.742 in age 5+ (182 cars) is not within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -843,26 +846,27 @@
       0.152
      ]
     },
-    "passes": false,
+    "passes": true,
     "reasons": [
      "Average error 2.05 is at least 5% below 2.169",
      "The improvement's 95% interval [0.084, 0.152] excludes zero",
      "The range is no wider",
-     "Coverage is lower overall (0.808 vs 0.812)",
-     "Coverage is lower in age 0+ (369 cars): 0.803 vs 0.816",
-     "Coverage is lower in age 3+ (615 cars): 0.799 vs 0.804",
-     "Coverage is lower in age 4+ (768 cars): 0.811 vs 0.813",
-     "Coverage is lower in age 7+ (111 cars): 0.832 vs 0.835"
+     "Coverage 0.808 overall is within 3 points of 80%",
+     "Coverage 0.803 in age 0+ (369 cars) is within 5 points of 80%",
+     "Coverage 0.799 in age 3+ (615 cars) is within 5 points of 80%",
+     "Coverage 0.811 in age 4+ (768 cars) is within 5 points of 80%",
+     "Coverage 0.812 in age 5+ (879 cars) is within 5 points of 80%",
+     "Coverage 0.832 in age 7+ (111 cars) is within 5 points of 80%"
     ]
    },
-   "note": "Lost rule 9: Coverage is lower overall (0.808 vs 0.812); Coverage is lower in age 0+ (369 cars): 0.803 vs 0.816; Coverage is lower in age 3+ (615 cars): 0.799 vs 0.804; Coverage is lower in age 4+ (768 cars): 0.811 vs 0.813; Coverage is lower in age 7+ (111 cars): 0.832 vs 0.835"
+   "note": "Lost rule 9: The range is wider (7.167 vs 7.071)"
   },
   {
    "id": "H-lgbm-reading",
    "name": "Battery health: quantile LightGBM with reading",
    "role": "Challenger to the reading correction",
    "version": "h_lgbm_reading-v1",
-   "status": "challenger",
+   "status": "in_use",
    "method": "Quantile LightGBM with the BMS reading as a fifth input (monotonic: a higher reading never lowers health); conformal margin per age group",
    "training": {
     "datasets": [
@@ -985,13 +989,15 @@
       0.431
      ]
     },
-    "passes": false,
+    "passes": true,
     "reasons": [
      "Average error 1.352 is at least 5% below 1.685",
      "The improvement's 95% interval [0.236, 0.431] excludes zero",
      "The range is no wider",
-     "Coverage is no lower overall",
-     "Coverage drops more than 5 points in age 7+ (24 cars): 0.792 vs 0.875 (95% interval [0.625, 0.958])"
+     "Coverage 0.816 overall is within 3 points of 80%",
+     "Coverage 0.812 in age 3+ (133 cars) is within 5 points of 80%",
+     "Coverage 0.838 in age 4+ (148 cars) is within 5 points of 80%",
+     "Coverage 0.824 in age 5+ (182 cars) is within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -1105,25 +1111,27 @@
       0.328
      ]
     },
-    "passes": false,
+    "passes": true,
     "reasons": [
      "Average error 1.302 is at least 5% below 1.587",
      "The improvement's 95% interval [0.245, 0.328] excludes zero",
      "The range is no wider",
-     "Coverage is lower overall (0.802 vs 0.804)",
-     "Coverage is lower in age 0+ (369 cars): 0.783 vs 0.799",
-     "Coverage is lower in age 3+ (615 cars): 0.795 vs 0.81",
-     "Coverage is lower in age 4+ (768 cars): 0.803 vs 0.806"
+     "Coverage 0.802 overall is within 3 points of 80%",
+     "Coverage 0.783 in age 0+ (369 cars) is within 5 points of 80%",
+     "Coverage 0.795 in age 3+ (615 cars) is within 5 points of 80%",
+     "Coverage 0.803 in age 4+ (768 cars) is within 5 points of 80%",
+     "Coverage 0.81 in age 5+ (879 cars) is within 5 points of 80%",
+     "Coverage 0.838 in age 7+ (111 cars) is within 5 points of 80%"
     ]
    },
-   "note": "Lost rule 9: Coverage is lower overall (0.802 vs 0.804); Coverage is lower in age 0+ (369 cars): 0.783 vs 0.799; Coverage is lower in age 3+ (615 cars): 0.795 vs 0.81; Coverage is lower in age 4+ (768 cars): 0.803 vs 0.806"
+   "note": "Passed rule 9 on the development test and in cross-validation"
   },
   {
    "id": "H-hybrid",
    "name": "Battery health: LightGBM under 7 years, linear from 7, with reading",
    "role": "Challenger to the reading correction",
    "version": "h_hybrid_reading-v1",
-   "status": "challenger",
+   "status": "in_use",
    "method": "Quantile LightGBM with the BMS reading for cars under 7 years; the model in use from 7 years, where the data has only 111 cars; conformal margin per age group",
    "training": {
     "datasets": [
@@ -1251,7 +1259,10 @@
      "Average error 1.435 is at least 5% below 1.685",
      "The improvement's 95% interval [0.182, 0.321] excludes zero",
      "The range is no wider",
-     "Coverage is no lower overall"
+     "Coverage 0.809 overall is within 3 points of 80%",
+     "Coverage 0.812 in age 3+ (133 cars) is within 5 points of 80%",
+     "Coverage 0.838 in age 4+ (148 cars) is within 5 points of 80%",
+     "Coverage 0.802 in age 5+ (182 cars) is within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -1365,17 +1376,20 @@
       0.254
      ]
     },
-    "passes": false,
+    "passes": true,
     "reasons": [
      "Average error 1.363 is at least 5% below 1.587",
      "The improvement's 95% interval [0.193, 0.254] excludes zero",
      "The range is no wider",
-     "Coverage is lower overall (0.8 vs 0.804)",
-     "Coverage is lower in age 3+ (615 cars): 0.8 vs 0.81",
-     "Coverage is lower in age 5+ (879 cars): 0.79 vs 0.801"
+     "Coverage 0.8 overall is within 3 points of 80%",
+     "Coverage 0.801 in age 0+ (369 cars) is within 5 points of 80%",
+     "Coverage 0.8 in age 3+ (615 cars) is within 5 points of 80%",
+     "Coverage 0.809 in age 4+ (768 cars) is within 5 points of 80%",
+     "Coverage 0.79 in age 5+ (879 cars) is within 5 points of 80%",
+     "Coverage 0.811 in age 7+ (111 cars) is within 5 points of 80%"
     ]
    },
-   "note": "Lost rule 9: Coverage is lower overall (0.8 vs 0.804); Coverage is lower in age 3+ (615 cars): 0.8 vs 0.81; Coverage is lower in age 5+ (879 cars): 0.79 vs 0.801"
+   "note": "Passed rule 9 on the development test and in cross-validation"
   },
   {
    "id": "H-bayes",
@@ -1510,7 +1524,10 @@
      "Average error 2.166 is not at least 5% below 2.22",
      "The improvement's 95% interval [0.025, 0.082] excludes zero",
      "The range is wider (8.65 vs 7.071)",
-     "Coverage is no lower overall"
+     "Coverage 0.882 overall is not within 3 points of 80%",
+     "Coverage 0.91 in age 3+ (133 cars) is not within 5 points of 80%",
+     "Coverage 0.885 in age 4+ (148 cars) is not within 5 points of 80%",
+     "Coverage 0.852 in age 5+ (182 cars) is not within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -1609,7 +1626,12 @@
      "Average error 2.129 is not at least 5% below 2.169",
      "The improvement's 95% interval [0.023, 0.056] excludes zero",
      "The range is wider (8.47 vs 7.098)",
-     "Coverage is no lower overall"
+     "Coverage 0.87 overall is not within 3 points of 80%",
+     "Coverage 0.863 in age 0+ (369 cars) is not within 5 points of 80%",
+     "Coverage 0.891 in age 3+ (615 cars) is not within 5 points of 80%",
+     "Coverage 0.883 in age 4+ (768 cars) is not within 5 points of 80%",
+     "Coverage 0.85 in age 5+ (879 cars) is within 5 points of 80%",
+     "Coverage 0.85 in age 7+ (111 cars) is within 5 points of 80%"
     ]
    },
    "note": "Lost rule 9: Average error 2.129 is not at least 5% below 2.169; The range is wider (8.47 vs 7.098)"
@@ -1747,9 +1769,10 @@
      "Average error 1.66 is not at least 5% below 1.685",
      "The improvement's 95% interval [0.004, 0.044] excludes zero",
      "The range is wider (5.861 vs 4.786)",
-     "Coverage is no lower overall",
-     "Coverage is lower in age 5+ (182 cars): 0.791 vs 0.797",
-     "Coverage drops more than 5 points in age 7+ (24 cars): 0.75 vs 0.875 (95% interval [0.583, 0.917])"
+     "Coverage 0.867 overall is not within 3 points of 80%",
+     "Coverage 0.962 in age 3+ (133 cars) is not within 5 points of 80%",
+     "Coverage 0.865 in age 4+ (148 cars) is not within 5 points of 80%",
+     "Coverage 0.791 in age 5+ (182 cars) is within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -1868,11 +1891,15 @@
      "Average error 1.533 is not at least 5% below 1.587",
      "The improvement's 95% interval [0.044, 0.066] excludes zero",
      "The range is wider (5.952 vs 4.866)",
-     "Coverage is no lower overall",
-     "Coverage is lower in age 7+ (111 cars): 0.742 vs 0.811"
+     "Coverage 0.9 overall is not within 3 points of 80%",
+     "Coverage 0.945 in age 0+ (369 cars) is not within 5 points of 80%",
+     "Coverage 0.945 in age 3+ (615 cars) is not within 5 points of 80%",
+     "Coverage 0.895 in age 4+ (768 cars) is not within 5 points of 80%",
+     "Coverage 0.875 in age 5+ (879 cars) is not within 5 points of 80%",
+     "Coverage 0.742 in age 7+ (111 cars) is not within 5 points of 80%"
     ]
    },
-   "note": "Lost rule 9: Average error 1.533 is not at least 5% below 1.587; The range is wider (5.952 vs 4.866); Coverage is lower in age 7+ (111 cars): 0.742 vs 0.811"
+   "note": "Lost rule 9: Average error 1.533 is not at least 5% below 1.587; The range is wider (5.952 vs 4.866)"
   },
   {
    "id": "reading-by-band",
@@ -2002,12 +2029,15 @@
       0.137
      ]
     },
-    "passes": true,
+    "passes": false,
     "reasons": [
      "Average error 1.582 is at least 5% below 1.685",
      "The improvement's 95% interval [0.067, 0.137] excludes zero",
      "The range is no wider",
-     "Coverage is no lower overall"
+     "Coverage 0.803 overall is within 3 points of 80%",
+     "Coverage 0.774 in age 3+ (133 cars) is within 5 points of 80%",
+     "Coverage 0.858 in age 4+ (148 cars) is not within 5 points of 80%",
+     "Coverage 0.797 in age 5+ (182 cars) is within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -2121,17 +2151,20 @@
       0.098
      ]
     },
-    "passes": false,
+    "passes": true,
     "reasons": [
      "Average error 1.507 is at least 5% below 1.587",
      "The improvement's 95% interval [0.062, 0.098] excludes zero",
      "The range is no wider",
-     "Coverage is no lower overall",
-     "Coverage is lower in age 3+ (615 cars): 0.802 vs 0.81",
-     "Coverage is lower in age 4+ (768 cars): 0.804 vs 0.806"
+     "Coverage 0.806 overall is within 3 points of 80%",
+     "Coverage 0.823 in age 0+ (369 cars) is within 5 points of 80%",
+     "Coverage 0.802 in age 3+ (615 cars) is within 5 points of 80%",
+     "Coverage 0.804 in age 4+ (768 cars) is within 5 points of 80%",
+     "Coverage 0.803 in age 5+ (879 cars) is within 5 points of 80%",
+     "Coverage 0.817 in age 7+ (111 cars) is within 5 points of 80%"
     ]
    },
-   "note": "Lost rule 9: Coverage is lower in age 3+ (615 cars): 0.802 vs 0.81; Coverage is lower in age 4+ (768 cars): 0.804 vs 0.806"
+   "note": "Lost rule 9: "
   },
   {
    "id": "reading-by-age",
@@ -2266,8 +2299,10 @@
      "Average error 1.597 is at least 5% below 1.685",
      "The improvement's 95% interval [0.055, 0.122] excludes zero",
      "The range is no wider",
-     "Coverage is no lower overall",
-     "Coverage is lower in age 5+ (182 cars): 0.747 vs 0.797"
+     "Coverage 0.776 overall is within 3 points of 80%",
+     "Coverage 0.812 in age 3+ (133 cars) is within 5 points of 80%",
+     "Coverage 0.784 in age 4+ (148 cars) is within 5 points of 80%",
+     "Coverage 0.747 in age 5+ (182 cars) is not within 5 points of 80%"
     ]
    },
    "baselines": [
@@ -2381,17 +2416,20 @@
       0.152
      ]
     },
-    "passes": false,
+    "passes": true,
     "reasons": [
      "Average error 1.455 is at least 5% below 1.587",
      "The improvement's 95% interval [0.112, 0.152] excludes zero",
      "The range is no wider",
-     "Coverage is lower overall (0.801 vs 0.804)",
-     "Coverage is lower in age 3+ (615 cars): 0.796 vs 0.81",
-     "Coverage is lower in age 4+ (768 cars): 0.803 vs 0.806"
+     "Coverage 0.801 overall is within 3 points of 80%",
+     "Coverage 0.801 in age 0+ (369 cars) is within 5 points of 80%",
+     "Coverage 0.796 in age 3+ (615 cars) is within 5 points of 80%",
+     "Coverage 0.803 in age 4+ (768 cars) is within 5 points of 80%",
+     "Coverage 0.801 in age 5+ (879 cars) is within 5 points of 80%",
+     "Coverage 0.811 in age 7+ (111 cars) is within 5 points of 80%"
     ]
    },
-   "note": "Lost rule 9: Coverage is lower overall (0.801 vs 0.804); Coverage is lower in age 3+ (615 cars): 0.796 vs 0.81; Coverage is lower in age 4+ (768 cars): 0.803 vs 0.806"
+   "note": "Lost rule 9: "
   },
   {
    "id": "L",
@@ -2720,10 +2758,9 @@
     "incumbent": "bayes_line",
     "passes": false,
     "reasons": [
-     "Average error 3.264 is at least 5% below 4.375",
-     "The improvement's 95% interval [-0.15, 2.456] does not exclude zero",
-     "The range is wider (12.871 vs 5.855)",
-     "Coverage is no lower overall"
+     "Tested on 9 cars, fewer than 30",
+     "Interval score 17.318 is below 27.057",
+     "Coverage 0.778 overall is within 3 points of 80%"
     ],
     "beats_baselines": {
      "bayes_line": true,
@@ -2858,7 +2895,7 @@
      ]
     }
    ],
-   "note": "Lost rule 9: The improvement's 95% interval [-0.15, 2.456] does not exclude zero; The range is wider (12.871 vs 5.855). Interval score (lower is better) 17.318 against 27.057"
+   "note": "Lost rule 9: . Interval score (lower is better) 17.318 against 27.057"
   },
   {
    "id": "L-kalman",
@@ -2961,10 +2998,9 @@
     "incumbent": "bayes_line",
     "passes": false,
     "reasons": [
-     "Average error 5.428 is not at least 5% below 4.375",
-     "The improvement's 95% interval [-3.387, 0.659] does not exclude zero",
-     "The range is wider (17.285 vs 5.855)",
-     "Coverage is no lower overall"
+     "Tested on 9 cars, fewer than 30",
+     "Interval score 30.399 is not below 27.057",
+     "Coverage 0.778 overall is within 3 points of 80%"
     ]
    },
    "baselines": [

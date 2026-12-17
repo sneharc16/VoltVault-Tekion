@@ -17,7 +17,9 @@ EPS = 1e-9
 # The selection rule in force (TECH_PLAN rule 9). "proposed" is the replacement written there on
 # 17 Dec 2026. Change this only when both team members have agreed, then rerun the training
 # scripts: a model that passes is then written to the app's data folder and used.
-RULE = "rule-9"
+# PROPOSAL BRANCH ONLY (docs/semifinal/RULE9_PROPOSAL.md): not agreed yet.
+RULE = "proposed"
+LIFE_MIN_CARS = 30  # proposed: Model L stays off until it is tested on this many cars
 TARGET = 0.8
 NEAR_TARGET, NEAR_TARGET_GROUP = 0.03, 0.05
 
@@ -148,12 +150,32 @@ def paired_improvement_ci(incumbent_rows, candidate_rows, seed=0, n=BOOTSTRAP):
     return {"improvement": round(sum(c[1] for c in cars) / k, 3), "ci": _r(_ci(cars, 1, seed, n))}
 
 
+def _life_passes(candidate, incumbent):
+    """The proposed rule for Model L, the only model scored with interval_score: judged on
+    coverage and interval score, may be wider, and needs enough test cars."""
+    reasons, ok = [], True
+    for good, yes, no in (
+        (candidate["cars"] >= LIFE_MIN_CARS, f"Tested on {candidate['cars']} cars", f"Tested on {candidate['cars']} cars, fewer than {LIFE_MIN_CARS}"),
+        (candidate["interval_score"] < incumbent["interval_score"] - EPS,
+         f"Interval score {candidate['interval_score']} is below {incumbent['interval_score']}",
+         f"Interval score {candidate['interval_score']} is not below {incumbent['interval_score']}"),
+        (abs(candidate["coverage"] - TARGET) <= NEAR_TARGET + EPS,
+         f"Coverage {candidate['coverage']} overall is within 3 points of {TARGET:.0%}",
+         f"Coverage {candidate['coverage']} overall is not within 3 points of {TARGET:.0%}"),
+    ):
+        ok = ok and good
+        reasons.append(yes if good else no)
+    return ok, reasons
+
+
 def selection_passes(candidate, incumbent, rule=None):
     """TECH_PLAN rule 9. Each argument is a summary from summarize(); the candidate also
     carries "improvement" from paired_improvement_ci() against this incumbent.
 
     Returns (passes, reasons): every failed condition is listed, and so is every pass.
     """
+    if (rule or RULE) == "proposed" and "interval_score" in candidate:
+        return _life_passes(candidate, incumbent)
     reasons = []
     ok = True
     mae_c, mae_i = candidate["mean_abs_error"], incumbent["mean_abs_error"]

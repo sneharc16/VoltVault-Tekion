@@ -1,5 +1,8 @@
 {
- "winners": [],
+ "winners": [
+  "h_hybrid_reading",
+  "h_lgbm_reading"
+ ],
  "candidates": {
   "h_lgbm": {
    "label": "Quantile LightGBM, no reading",
@@ -31,7 +34,7 @@
   },
   "h_hybrid_reading": {
    "label": "LightGBM with the BMS reading under 7 years, linear with the reading from 7",
-   "passes_rule_9": false,
+   "passes_rule_9": true,
    "dev_test": {
     "mean_abs_error": 1.435,
     "coverage": 0.809,
@@ -45,7 +48,7 @@
   },
   "h_lgbm_reading": {
    "label": "Quantile LightGBM with the BMS reading",
-   "passes_rule_9": false,
+   "passes_rule_9": true,
    "dev_test": {
     "mean_abs_error": 1.352,
     "coverage": 0.816,

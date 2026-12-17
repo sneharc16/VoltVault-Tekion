@@ -247,7 +247,10 @@
    "Average error 2.166 is not at least 5% below 2.22",
    "The improvement's 95% interval [0.025, 0.082] excludes zero",
    "The range is wider (8.65 vs 7.071)",
-   "Coverage is no lower overall"
+   "Coverage 0.882 overall is not within 3 points of 80%",
+   "Coverage 0.91 in age 3+ (133 cars) is not within 5 points of 80%",
+   "Coverage 0.885 in age 4+ (148 cars) is not within 5 points of 80%",
+   "Coverage 0.852 in age 5+ (182 cars) is not within 5 points of 80%"
   ]
  },
  "cross_validation": {
@@ -509,7 +512,12 @@
    "Average error 2.129 is not at least 5% below 2.169",
    "The improvement's 95% interval [0.023, 0.056] excludes zero",
    "The range is wider (8.47 vs 7.098)",
-   "Coverage is no lower overall"
+   "Coverage 0.87 overall is not within 3 points of 80%",
+   "Coverage 0.863 in age 0+ (369 cars) is not within 5 points of 80%",
+   "Coverage 0.891 in age 3+ (615 cars) is not within 5 points of 80%",
+   "Coverage 0.883 in age 4+ (768 cars) is not within 5 points of 80%",
+   "Coverage 0.85 in age 5+ (879 cars) is within 5 points of 80%",
+   "Coverage 0.85 in age 7+ (111 cars) is within 5 points of 80%"
   ]
  },
  "passes_rule_9": false,
@@ -595,5 +603,6 @@
  ],
  "hierarchy": "fleet -> powertrain (BEV, PHEV) -> pack-size band; no make or model in the data",
  "phev_training_cars": 428,
- "tekion_service_tests": 0
+ "tekion_service_tests": 0,
+ "rule": "proposed"
 }
